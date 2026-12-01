@@ -1,4 +1,4 @@
-import { GitHub, Link } from "@mui/icons-material";
+import { GitHub, Link, CodeOutlined } from "@mui/icons-material";
 import { Box, Card, CardActionArea, CardActions, CardContent, CardMedia, IconButton, Typography, Button } from "@mui/material";
 import Grid from '@mui/material/Grid2';
 import { useState } from "react";
@@ -34,16 +34,32 @@ export default function CardPr({ title, imageUrl, sliders,  description, githubU
                 }}
             >
                 <CardActionArea onClick={handleOpenModal}>
-                    <CardMedia
-                        component="img"
-                        image={imageUrl || "https://via.placeholder.com/345x200"} // Proporciona una imagen de fallback
-                        sx={{
-                            height: 200, // Controla la altura de la imagen
-                            objectFit: 'cover', // Asegura que la imagen se recorte correctamente sin distorsión
-                            width: '100%', // Asegura que la imagen ocupe todo el ancho del card
-                        }}
-                        alt="Descripción de la imagen"
-                    />
+                    {imageUrl ? (
+                        <CardMedia
+                            component="img"
+                            image={imageUrl}
+                            sx={{
+                                height: 200, // Controla la altura de la imagen
+                                objectFit: 'cover', // Asegura que la imagen se recorte correctamente sin distorsión
+                                width: '100%', // Asegura que la imagen ocupe todo el ancho del card
+                            }}
+                            alt={`Captura del proyecto ${title}`}
+                        />
+                    ) : (
+                        <Box
+                            sx={{
+                                height: 200,
+                                width: '100%',
+                                display: 'flex',
+                                alignItems: 'center',
+                                justifyContent: 'center',
+                                bgcolor: 'secondary.main',
+                                color: 'secondary.contrastText',
+                            }}
+                        >
+                            <CodeOutlined sx={{ fontSize: 56, opacity: 0.6 }} />
+                        </Box>
+                    )}
                     <CardContent>
                         <Typography variant="h5">{title}</Typography>
                         <Typography component="p" variant="body2">

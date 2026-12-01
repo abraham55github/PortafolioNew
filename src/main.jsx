@@ -14,14 +14,25 @@ import { createTheme, CssBaseline, ThemeProvider} from '@mui/material';
 
 const theme = createTheme({
   palette: {
-    type: 'light',
+    mode: 'light',
     primary: {
       main: '#69932e',
     },
     secondary: {
       main: '#0b3c49',
     },
-
+  },
+  components: {
+    MuiButtonBase: {
+      styleOverrides: {
+        root: ({ theme }) => ({
+          '&:focus-visible': {
+            outline: `2px solid ${theme.palette.secondary.main}`,
+            outlineOffset: '2px',
+          },
+        }),
+      },
+    },
   },
 })
 

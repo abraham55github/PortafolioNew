@@ -42,26 +42,30 @@ export default function Projects() {
                         >
                             <Typography pl={5} variant="body1">
                                 ¡Hola! Soy Abraham Julio Otero González,{' '}
-                                <span style={{ color: '#69932e', fontWeight: 'bold' }}>
-                                    Ingeniero en Sistemas y Computación por la Universidad Tecnológica de Panamá (Graduado Noviembre 2025).
-                                </span>{' '}
+                                <Box component="span" sx={{ color: 'primary.main', fontWeight: 'bold' }}>
+                                    Ingeniero en Sistemas y Computación por la Universidad Tecnológica de Panamá (2020-2025), con un Diplomado en Innovación Digital del Tecnológico de Monterrey.
+                                </Box>{' '}
                                 Apasionado por la tecnología, me enfoco en desarrollar software eficiente aplicando{' '}
-                                <span style={{ color: '#69932e', fontWeight: 'bold' }}>
+                                <Box component="span" sx={{ color: 'primary.main', fontWeight: 'bold' }}>
                                     buenas prácticas y arquitecturas modernas
-                                </span>{' '}
+                                </Box>{' '}
                                 que ofrezcan soluciones óptimas.{' '}
-                                Tengo experiencia en{' '}
-                                <span style={{ color: '#0b3c49', fontWeight: 'bold' }}>
-                                    Java, Python, JavaScript,
-                                </span>{' '}
+                                Tengo experiencia en desarrollo full-stack con{' '}
+                                <Box component="span" sx={{ color: 'secondary.main', fontWeight: 'bold' }}>
+                                    Java, Spring Boot, Angular, TypeScript y Python,
+                                </Box>{' '}
                                 y en el ecosistema de{' '}
-                                <span style={{ color: '#0b3c49', fontWeight: 'bold' }}>
-                                    AWS (EC2, RDS, Lambdas, VPC/VPS).
-                                </span>{' '}
-                                También desarrollo aplicaciones con{' '}
-                                <span style={{ color: '#0b3c49', fontWeight: 'bold' }}>
-                                    React, Django, Power Apps y Power Automate,
-                                </span>{' '}
+                                <Box component="span" sx={{ color: 'secondary.main', fontWeight: 'bold' }}>
+                                    AWS (EC2, ECS, RDS, Lambda) y Docker,
+                                </Box>{' '}
+                                además de bases de datos relacionales como{' '}
+                                <Box component="span" sx={{ color: 'secondary.main', fontWeight: 'bold' }}>
+                                    MySQL, SQL Server y SYBASE,
+                                </Box>{' '}
+                                GitHub Actions y herramientas de{' '}
+                                <Box component="span" sx={{ color: 'secondary.main', fontWeight: 'bold' }}>
+                                    Microsoft Power Platform (Power Apps y Power Automate),
+                                </Box>{' '}
                                 creando soluciones completas y escalables que optimizan procesos y mejoran la experiencia del usuario.
                             </Typography>
 
@@ -76,7 +80,7 @@ export default function Projects() {
 
                         }}
                         >
-                            <Img src="/img/sacofoto1r1.webp" alt="imagen" />
+                            <Img src="/img/sacofoto1r1.webp" alt="Abraham Otero trabajando" />
                         </Grid>
                     </Grid>
 

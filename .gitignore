@@ -12,6 +12,9 @@ dist
 dist-ssr
 *.local
 
+# Leftover working files from the Hallmark design-skill trial (abandoned)
+.hallmark/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

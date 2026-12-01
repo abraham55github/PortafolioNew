@@ -51,11 +51,13 @@ const CustomModal = ({ sliders, onClose, open }) => {
                             <Typography id="modal-title" variant="h6" component="h2" style={{ textAlign: 'center', marginBottom: '16px' }}>
                                 {sliders[currentSlide].title}
                             </Typography>
-                            <img
-                                src={sliders[currentSlide].imageUrl}
-                                alt={sliders[currentSlide].title}
-                                style={{ maxWidth: '100%', height: 'auto', borderRadius: '8px' }}
-                            />
+                            {sliders[currentSlide].imageUrl && (
+                                <img
+                                    src={sliders[currentSlide].imageUrl}
+                                    alt={sliders[currentSlide].title}
+                                    style={{ maxWidth: '100%', height: 'auto', borderRadius: '8px' }}
+                                />
+                            )}
                             <Box
                                 sx={{
                                     maxHeight: '40vh', // Limita la altura máxima del contenedor

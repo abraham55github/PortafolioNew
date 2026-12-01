@@ -32,7 +32,7 @@ export default function Content() {
                 </Box>
 
                 <Box sx={{ paddingX: { sm: 5, xs: 2, lg: 5 }, paddingY: 2, paddingTop: 5 }}>
-                    <Typography variant="h3" color="initial" fontWeight="bold" textAlign={'center'} sx={{ color: "secondary.main" }}>
+                    <Typography component="h1" variant="h3" color="initial" fontWeight="bold" textAlign={'center'} sx={{ color: "secondary.main", margin: 0 }}>
                         ABRAHAM OTERO
                     </Typography>
 
@@ -49,7 +49,7 @@ export default function Content() {
                         <span style={{ color: '#69932e', fontWeight: 'semibold', fontSize: 15}}>
                             Panamá, PA 
                         </span>{' '}
-                        Ingeniero de Sistemas con experiencia en desarrollo backend, automatización de procesos y arquitectura en la nube (AWS). Apasionado por crear soluciones tecnológicas eficientes y escalables.
+                        Ingeniero de Sistemas con experiencia en desarrollo full-stack (Java, Spring Boot, Angular), automatización de procesos y arquitectura en la nube (AWS, Docker). Apasionado por crear soluciones tecnológicas eficientes y escalables.
                     </Typography>
 
 
@@ -96,7 +96,8 @@ export default function Content() {
                                 color="secondary"
                                 variant="outlined"
                                 component="a"
-                                href="https://drive.google.com/file/d/1Lf8UJFMGOiDMyPyZFvTj_kQQNoE59g_O/view?usp=sharing"
+                                href="/AbrahamOtero1_CV.pdf"
+                                download="Abraham_Otero_CV.pdf"
                             >
                                 CV
                             </Button>
