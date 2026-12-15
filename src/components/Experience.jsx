@@ -5,24 +5,24 @@ import CardExp from '../components/CardExp'
 const experienceData = [
     {
         id: 1,
-        jobTitle: "Desarrollador de Software",
-        company: "Banco General",
-        dates: "Feb 2025 - Actualidad",
-        description: "Desarrollo e implementación de soluciones de software utilizando Java y Python. Diseño, configuración y gestión de infraestructura en la nube bajo AWS (EC2, RDS, Lambdas, VPC/VPS). Creación de automatizaciones de procesos internos para aumentar la eficiencia operativa del banco. Mantenimiento y optimización continua de aplicaciones y servicios bancarios.",
+        jobTitle: "Ingeniero de Software",
+        company: "BlueCore",
+        dates: "Nov 2026 - Actualidad",
+        description: "Desarrollo full-stack (backend y frontend) de sistemas complejos de BackOffice. Manejo de concurrencia de datos para garantizar la consistencia e integridad de la información en operaciones simultáneas. Implementación y gestión de sistemas de logs para el monitoreo, la trazabilidad y el diagnóstico de incidencias. Integración y conexión entre múltiples sistemas.",
         slides: [
             {
-                title: "Desarrollo Backend con Java y Python",
-                content: "Durante mi experiencia en Banco General, me he especializado en el desarrollo e implementación de soluciones de software utilizando Java y Python. He trabajado en el mantenimiento y optimización continua de aplicaciones y servicios bancarios, asegurando su rendimiento, estabilidad y seguridad. Además, he colaborado en la creación de nuevas funcionalidades y la mejora de las existentes, siguiendo las mejores prácticas de desarrollo y los estándares de la industria bancaria.",
+                title: "Desarrollo Full-Stack de BackOffice",
+                content: "En BlueCore trabajo en el desarrollo full-stack, tanto backend como frontend, de sistemas complejos de BackOffice. Esto implica diseñar e implementar funcionalidades que cubren todo el ciclo, desde la lógica de negocio hasta la interfaz que usan los equipos operativos.",
                 imageUrl: "/img/sacofoto1r1.webp",
             },
             {
-                title: "Infraestructura en la Nube AWS",
-                content: "He participado activamente en el diseño, configuración y gestión de infraestructura en la nube bajo el entorno de AWS. Esto incluye la administración de instancias EC2 para el despliegue de aplicaciones, la configuración de bases de datos RDS, la implementación de funciones Lambda para automatización de tareas, y la gestión de redes VPC/VPS para garantizar la seguridad y conectividad de los servicios bancarios.",
+                title: "Concurrencia e Integridad de Datos",
+                content: "Gestiono la concurrencia de datos en operaciones simultáneas, aplicando estrategias que garantizan la consistencia e integridad de la información incluso bajo alta carga de solicitudes paralelas.",
                 imageUrl: "/img/sacofoto1r1.webp",
             },
             {
-                title: "Automatización de Procesos Internos",
-                content: "He creado automatizaciones de procesos internos para aumentar la eficiencia operativa del banco. Estas automatizaciones han permitido reducir tiempos de procesamiento, minimizar errores manuales y optimizar flujos de trabajo críticos para la operación bancaria. El enfoque ha estado en identificar oportunidades de mejora e implementar soluciones tecnológicas que generen valor tangible.",
+                title: "Logs, Trazabilidad e Integración de Sistemas",
+                content: "Implemento y gestiono sistemas de logs para el monitoreo, la trazabilidad y el diagnóstico de incidencias, además de integrar y conectar múltiples sistemas entre sí para mantener la información sincronizada.",
                 imageUrl: "/img/sacofoto1r1.webp",
             },
         ],
@@ -30,9 +30,33 @@ const experienceData = [
     {
         id: 2,
         jobTitle: "Desarrollador de Software",
-        company: "UniBank",
-        dates: "Nov 2024 - Feb 2025",
-        description: "Especialización en la creación de aplicaciones en Power Apps dentro del ecosistema de Microsoft 365. Integración de sistemas con SharePoint y diseño y automatización de flujos de trabajo utilizando Power Automate, conectando aplicaciones personalizadas. Gestión y modelado de datos, así como manejo de bases de datos relacionales para la optimización de procesos.",
+        company: "Banco General",
+        dates: "Feb 2025 - Oct 2026",
+        description: "Desarrollo y mantenimiento de la plataforma interna, implementando mejoras arquitectónicas y añadiendo nuevos campos en el API de consulta y de creación. Desarrollo full-stack activo utilizando Java, Spring Boot y Angular, asegurando la fiabilidad del software mediante la ejecución de pruebas unitarias. Implementación y gestión de infraestructura en la nube empleando servicios de AWS (EC2, ECS, RDS, Lambda). Gestión y mantenimiento de bases de datos relacionales (MySQL, SYBASE, SQL Server) para asegurar la alta disponibilidad de los datos operativos.",
+        slides: [
+            {
+                title: "Desarrollo Full-Stack con Java, Spring Boot y Angular",
+                content: "Durante mi experiencia en Banco General, desarrollé y mantuve la plataforma interna del banco, implementando mejoras arquitectónicas y añadiendo nuevos campos en el API de consulta y de creación. Trabajé de forma activa en el stack completo con Java, Spring Boot y Angular, asegurando la fiabilidad del software mediante la ejecución de pruebas unitarias.",
+                imageUrl: "/img/sacofoto1r1.webp",
+            },
+            {
+                title: "Infraestructura en la Nube AWS",
+                content: "Implementé y gestioné infraestructura en la nube empleando servicios de AWS como EC2, ECS, RDS y Lambda, apoyando el despliegue y la escalabilidad de los servicios bancarios internos.",
+                imageUrl: "/img/sacofoto1r1.webp",
+            },
+            {
+                title: "Bases de Datos Relacionales",
+                content: "Gestioné y mantuve bases de datos relacionales (MySQL, SYBASE, SQL Server) para asegurar la alta disponibilidad de los datos operativos del banco, un punto crítico dado el volumen y la sensibilidad de la información manejada.",
+                imageUrl: "/img/sacofoto1r1.webp",
+            },
+        ],
+    },
+    {
+        id: 3,
+        jobTitle: "Desarrollador BackOffice",
+        company: "Unibank",
+        dates: "Oct 2024 - Ene 2025",
+        description: "Diseño y despliegue de herramientas automatizadas para el departamento BackOffice empleando plataformas Low Code. Configuración y desarrollo avanzado sobre Microsoft Power Platform y Power Automate para digitalizar procesos operativos.",
         slides: [
             {
                 title: "Power Apps en Microsoft 365",
@@ -52,7 +76,7 @@ const experienceData = [
         ],
     },
     {
-        id: 3,
+        id: 4,
         jobTitle: "Desarrollo y Soporte TI",
         company: "Panagas",
         dates: "Mar 2024 - Sep 2024",

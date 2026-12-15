@@ -4,6 +4,8 @@ import Projects from "../components/Projects"
 import Experience from "../components/Experience"
 import AboutMe from "../components/AboutMe"
 
+const SECTION_BG = '#f3f4f6';
+
 export default function Inicio() {
     return (
         <div>
@@ -12,7 +14,7 @@ export default function Inicio() {
             </Container>
 
             {/* Box with full width and background */}
-            <Box sx={{ background: '#f3f4f6', width: '100%' }}>
+            <Box sx={{ background: SECTION_BG, width: '100%' }}>
                 <section id="experience"> {/* ID para el enlace */}
                     <Container maxWidth="md">
                         <Experience />
@@ -26,7 +28,7 @@ export default function Inicio() {
                 </section>
             </Container>
 
-            <Box sx={{ background: '#f3f4f6', width: '100%' }}>
+            <Box sx={{ background: SECTION_BG, width: '100%' }}>
                 <section id="aboutMe"> {/* ID para el enlace */}
                     <Container maxWidth="md">
                         <AboutMe />

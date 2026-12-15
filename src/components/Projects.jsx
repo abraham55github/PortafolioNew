@@ -69,6 +69,41 @@ const dataPr = [
             },
         ],
     },
+    {
+        id: 4,
+        title: "Automatización y Web Scraping",
+        description: "Desarrollo de servicios automatizados y monitorización de datos, integrando GitHub Actions para ejecutar scrapers de forma programada y mantener la información actualizada sin intervención manual.",
+        sliders: [
+            {
+                title: "Automatización y Web Scraping",
+                content: "Desarrollo de servicios automatizados y monitorización de datos, integrando GitHub Actions para ejecutar scrapers de forma programada y mantener la información actualizada sin intervención manual.",
+            },
+        ],
+    },
+    {
+        id: 5,
+        title: "Streetstylee — E-commerce con visores 3D",
+        description: "Creación de tiendas en línea (streetstylee.com), integrando visores 3D de producto y código Liquid personalizado para una experiencia de compra más inmersiva.",
+        linkUrl: "https://streetstylee.com",
+        sliders: [
+            {
+                title: "Streetstylee — E-commerce con visores 3D",
+                content: "Creación de tiendas en línea (streetstylee.com), integrando visores 3D de producto y código Liquid personalizado para una experiencia de compra más inmersiva.",
+            },
+        ],
+    },
+    {
+        id: 6,
+        title: "Vanguard Leading Brokerage",
+        description: "Landing page corporativa para Vanguard Leading Brokerage INC., enfocada en presentar sus servicios financieros de forma clara y profesional.",
+        linkUrl: "https://vanguardleadingbrokerageinc.com",
+        sliders: [
+            {
+                title: "Vanguard Leading Brokerage",
+                content: "Landing page corporativa para Vanguard Leading Brokerage INC., enfocada en presentar sus servicios financieros de forma clara y profesional.",
+            },
+        ],
+    },
 ];
 
 export default function Projects() {
@@ -97,6 +132,7 @@ export default function Projects() {
                             description={project.description}
                             sliders={project.sliders}
                             githubUrl={project.githubUrl}
+                            linkUrl={project.linkUrl}
                         />
                     </Grid>
                 ))}
