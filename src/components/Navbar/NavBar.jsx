@@ -9,7 +9,7 @@ export default function NavBar() {
     const [value, setValue] = React.useState('');
     const [opacity, setOpacity] = React.useState(1);
     const [backgroundOpacity, setBackgroundOpacity] = React.useState(1);
-    const [observerThreshold, setObserverThreshold] = React.useState(1);
+    const sectionRatios = React.useRef({});
 
     const handleScroll = () => {
         const isAtBottom = window.innerHeight + window.scrollY >= document.body.offsetHeight;
@@ -25,39 +25,37 @@ export default function NavBar() {
         };
     }, []);
 
-    // Ajustar el umbral (threshold) según el tamaño de la pantalla
-    React.useEffect(() => {
-        const updateThreshold = () => {
-            if (window.innerWidth <= 600) {
-                setObserverThreshold(0.1); // Umbral para pantallas pequeñas
-            } else {
-                setObserverThreshold(1); // Umbral para pantallas grandes
-            }
-        };
-
-        // Actualizar el umbral al cargar la página y al cambiar el tamaño de la ventana
-        updateThreshold();
-        window.addEventListener('resize', updateThreshold);
-
-        return () => {
-            window.removeEventListener('resize', updateThreshold);
-        };
-    }, []);
-
-    // Configurar el IntersectionObserver con el umbral dinámico
+    // Configurar el IntersectionObserver: entre todas las secciones que
+    // intersectan a la vez, se elige la que tiene mayor proporción visible,
+    // en vez de pisar el valor con la última que dispare el callback.
+    // (Con secciones más altas que el viewport, una sección anterior puede
+    // volver a cruzar el umbral al asentarse el scroll sin ser la más visible.)
     React.useEffect(() => {
         const sections = document.querySelectorAll('section');
+        const thresholds = Array.from({ length: 21 }, (_, i) => i / 20); // 0, 0.05, ..., 1
+
         const observer = new IntersectionObserver(
             (entries) => {
                 entries.forEach((entry) => {
-                    if (entry.isIntersecting) {
-                        setValue(entry.target.id);
+                    sectionRatios.current[entry.target.id] = entry.isIntersecting ? entry.intersectionRatio : 0;
+                });
+
+                let bestId = null;
+                let bestRatio = 0;
+                Object.entries(sectionRatios.current).forEach(([id, ratio]) => {
+                    if (ratio > bestRatio) {
+                        bestRatio = ratio;
+                        bestId = id;
                     }
                 });
+
+                if (bestId) {
+                    setValue(bestId);
+                }
             },
             {
                 root: null, // La raíz es la ventana visible
-                threshold: 0.6, // Usar el umbral dinámico
+                threshold: thresholds,
             }
         );
 
@@ -70,7 +68,7 @@ export default function NavBar() {
                 observer.unobserve(section);
             });
         };
-    }, [observerThreshold]); // Volver a ejecutar si el umbral cambia
+    }, []);
 
     // Definir el offset de desplazamiento según el tamaño de la pantalla
     const calculateOffset = () => {
