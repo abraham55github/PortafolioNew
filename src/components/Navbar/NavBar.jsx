@@ -1,38 +1,26 @@
 import * as React from 'react';
-import BottomNavigation from '@mui/material/BottomNavigation';
-import BottomNavigationAction from '@mui/material/BottomNavigationAction';
-import { Box } from '@mui/material';
-import { Code, Drafts, PersonSearch, WorkHistory } from '@mui/icons-material';
-import { Link } from 'react-scroll'; // Importar el Link de react-scroll
+import { Box, Button, Container, Link as MuiLink } from '@mui/material';
+import { Link as ScrollLink } from 'react-scroll';
+
+const NAV_ITEMS = [
+    { id: 'projects', label: 'Proyectos' },
+    { id: 'experience', label: 'Experiencia' },
+    { id: 'aboutMe', label: 'Sobre mí' },
+];
+
+const NAV_HEIGHT = 64;
 
 export default function NavBar() {
-    const [value, setValue] = React.useState('');
-    const [opacity, setOpacity] = React.useState(1);
-    const [backgroundOpacity, setBackgroundOpacity] = React.useState(1);
+    const [active, setActive] = React.useState('');
     const sectionRatios = React.useRef({});
 
-    const handleScroll = () => {
-        const isAtBottom = window.innerHeight + window.scrollY >= document.body.offsetHeight;
-        setOpacity(isAtBottom ? 0.1 : 1);
-        const isAtTop = window.scrollY === 0;
-        setBackgroundOpacity(isAtTop ? 0 : 1); // Si está en la parte superior, hacer el fondo invisible
-    };
-
+    // Among all sections intersecting at once, pick the one with the largest
+    // visible ratio instead of keeping whichever fired the callback last.
+    // (Sections taller than the viewport can re-cross a threshold while
+    // scrolling settles without being the most visible one.)
     React.useEffect(() => {
-        window.addEventListener('scroll', handleScroll);
-        return () => {
-            window.removeEventListener('scroll', handleScroll);
-        };
-    }, []);
-
-    // Configurar el IntersectionObserver: entre todas las secciones que
-    // intersectan a la vez, se elige la que tiene mayor proporción visible,
-    // en vez de pisar el valor con la última que dispare el callback.
-    // (Con secciones más altas que el viewport, una sección anterior puede
-    // volver a cruzar el umbral al asentarse el scroll sin ser la más visible.)
-    React.useEffect(() => {
-        const sections = document.querySelectorAll('section');
-        const thresholds = Array.from({ length: 21 }, (_, i) => i / 20); // 0, 0.05, ..., 1
+        const sections = document.querySelectorAll('section[id]');
+        const thresholds = Array.from({ length: 21 }, (_, i) => i / 20);
 
         const observer = new IntersectionObserver(
             (entries) => {
@@ -40,7 +28,7 @@ export default function NavBar() {
                     sectionRatios.current[entry.target.id] = entry.isIntersecting ? entry.intersectionRatio : 0;
                 });
 
-                let bestId = null;
+                let bestId = '';
                 let bestRatio = 0;
                 Object.entries(sectionRatios.current).forEach(([id, ratio]) => {
                     if (ratio > bestRatio) {
@@ -48,118 +36,115 @@ export default function NavBar() {
                         bestId = id;
                     }
                 });
-
-                if (bestId) {
-                    setValue(bestId);
-                }
+                setActive(bestId);
             },
-            {
-                root: null, // La raíz es la ventana visible
-                threshold: thresholds,
-            }
+            { root: null, threshold: thresholds }
         );
 
-        sections.forEach((section) => {
-            observer.observe(section);
-        });
-
-        return () => {
-            sections.forEach((section) => {
-                observer.unobserve(section);
-            });
-        };
+        sections.forEach((section) => observer.observe(section));
+        return () => observer.disconnect();
     }, []);
-
-    // Definir el offset de desplazamiento según el tamaño de la pantalla
-    const calculateOffset = () => {
-        return window.innerWidth <= 600 ? -50 : -100; // Ajustar según sea necesario
-    };
 
     return (
         <Box
-            display="flex"
-            justifyContent="center"
-            alignItems="center"
-            sx={{ position: 'fixed', left: 0, right: 0, zIndex: 1000 }}
+            component="header"
+            sx={{
+                position: 'sticky',
+                top: 0,
+                zIndex: 1000,
+                backgroundColor: 'rgba(255, 255, 255, 0.85)',
+                backdropFilter: 'blur(10px)',
+                WebkitBackdropFilter: 'blur(10px)',
+                boxShadow: '0px 4px 12px rgba(0, 0, 0, 0.1)',
+            }}
         >
-            <BottomNavigation
-                sx={{
-                    width: {
-                        xs: 300,
-                        sm: 400,
-                        md: 500,
-                    },
-                    backgroundColor: 'rgba(255, 255, 255, 0.1)',
-                    boxShadow: backgroundOpacity ? '0px 4px 12px rgba(0, 0, 0, 0.1)' : 'none',
-                    border: backgroundOpacity ? '1px solid rgba(255, 255, 255, 0.3)' : 'none',
-                    borderRadius: '10px',
-                    backdropFilter: backgroundOpacity ? 'blur(10px)' : 'none',
-                    WebkitBackdropFilter: backgroundOpacity ? 'blur(10px)' : 'none',
-                    position: 'fixed',
-                    bottom: {
-                        xs: 20, // Estará en la parte inferior para pantallas pequeñas
-                        md: 'unset', // No aplica `bottom` en pantallas medianas y grandes
-                    },
-                    top: {
-                        xs: 'unset', // No aplica `top` en pantallas pequeñas
-                        md: 10, // Estará en la parte superior para pantallas medianas y grandes
-                    },
-                    left: '50%',
-                    transform: 'translateX(-50%)',
-                    zIndex: 1000,
-                    padding: {
-                        xs: '4px 8px',
-                        sm: '8px 16px',
-                        md: '16px 24px',
-                    },
-                    opacity: opacity,
-                    transition: 'opacity 0.3s ease-in-out',
-                }}
-                value={value}
-                onChange={(event, newValue) => setValue(newValue)}
+            <Container
+                maxWidth="lg"
+                sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', height: NAV_HEIGHT }}
             >
-                <BottomNavigationAction
-                    label="Experiencia"
-                    value="experience"
-                    icon={<WorkHistory />}
-                    component={Link}
-                    to="experience"
-                    smooth={true}
+                <MuiLink
+                    component={ScrollLink}
+                    to="top"
+                    href="#top"
+                    smooth
                     duration={500}
-                    offset={calculateOffset()} // Ajuste de desplazamiento
-                />
-                <BottomNavigationAction
-                    label="Proyectos"
-                    value="projects"
-                    icon={<Code />}
-                    component={Link}
-                    to="projects"
-                    smooth={true}
-                    duration={500}
-                    offset={calculateOffset()} // Ajuste de desplazamiento
-                />
-                <BottomNavigationAction
-                    label="Sobre mí"
-                    value="aboutMe"
-                    icon={<PersonSearch />}
-                    component={Link}
-                    to="aboutMe"
-                    smooth={true}
-                    duration={500}
-                    offset={calculateOffset()} // Ajuste de desplazamiento
-                />
-                <BottomNavigationAction
-                    label="Contacto"
-                    value="contact"
-                    icon={<Drafts />}
-                    to="contact"
+                    underline="none"
+                    aria-label="aoteroDev, ir al inicio"
+                    sx={{ display: 'inline-flex', alignItems: 'center', gap: 1.25, cursor: 'pointer' }}
+                >
+                    {/* Monogram: initials of Abraham Otero with a brand-green corner accent */}
+                    <Box
+                        component="span"
+                        aria-hidden="true"
+                        sx={{
+                            position: 'relative',
+                            display: 'grid',
+                            placeItems: 'center',
+                            width: 34,
+                            height: 34,
+                            borderRadius: '8px',
+                            bgcolor: 'secondary.main',
+                            color: '#fff',
+                            fontWeight: 700,
+                            fontSize: 14,
+                            letterSpacing: '0.5px',
+                            '&::after': {
+                                content: '""',
+                                position: 'absolute',
+                                right: -3,
+                                bottom: -3,
+                                width: 10,
+                                height: 10,
+                                borderRadius: '3px',
+                                bgcolor: 'primary.main',
+                                border: '2px solid #fff',
+                            },
+                        }}
+                    >
+                        AO
+                    </Box>
+                    <Box component="span" aria-hidden="true" sx={{ fontWeight: 700, fontSize: 19, letterSpacing: '-0.3px', color: 'secondary.main' }}>
+                        aotero<Box component="span" sx={{ color: 'primary.main' }}>Dev</Box>
+                    </Box>
+                </MuiLink>
 
-                    color="secondary"
-                    variant="outlined"
-                    component="a"
-                    href="mailto:abraham.otero555@gmail.com"
-                />
-            </BottomNavigation>
+                <Box component="nav" aria-label="Principal">
+                    <Box component="ul" sx={{ display: 'flex', alignItems: 'center', gap: 3.5, listStyle: 'none', m: 0, p: 0 }}>
+                        {NAV_ITEMS.map((item) => (
+                            <Box component="li" key={item.id} sx={{ display: { xs: 'none', sm: 'block' } }}>
+                                <MuiLink
+                                    component={ScrollLink}
+                                    to={item.id}
+                                    href={`#${item.id}`}
+                                    smooth
+                                    duration={500}
+                                    offset={-NAV_HEIGHT}
+                                    underline="none"
+                                    aria-current={active === item.id ? 'true' : undefined}
+                                    sx={{
+                                        fontWeight: 500,
+                                        cursor: 'pointer',
+                                        color: active === item.id ? 'primary.main' : 'secondary.main',
+                                        '&:hover': { color: 'primary.main' },
+                                    }}
+                                >
+                                    {item.label}
+                                </MuiLink>
+                            </Box>
+                        ))}
+                        <li>
+                            <Button
+                                variant="contained"
+                                color="secondary"
+                                href="mailto:abraham.otero555@gmail.com"
+                                sx={{ borderRadius: '30px', px: 2.75, textTransform: 'none', fontSize: 15 }}
+                            >
+                                Contactame
+                            </Button>
+                        </li>
+                    </Box>
+                </Box>
+            </Container>
         </Box>
     );
 }
