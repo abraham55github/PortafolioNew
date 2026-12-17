@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect x="2" y="2" width="54" height="54" rx="12" fill="#0b3c49"/>
+  <text x="29" y="30" text-anchor="middle" dominant-baseline="central" font-family="Roboto, Arial, Helvetica, sans-serif" font-size="24" font-weight="700" letter-spacing="0.5" fill="#ffffff">AO</text>
+  <rect x="44" y="44" width="18" height="18" rx="5" fill="#69932e" stroke="#ffffff" stroke-width="3"/>
+</svg>

@@ -1,3 +1,39 @@
 @tailwind base;
 @tailwind utilities;
 @tailwind components;
+
+html {
+  scroll-behavior: smooth;
+}
+
+.skip-link {
+  position: absolute;
+  left: -999px;
+}
+
+.skip-link:focus {
+  left: 16px;
+  top: 16px;
+  z-index: 2000;
+  padding: 8px 12px;
+  background: #fff;
+  color: #0b3c49;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  a:hover,
+  button:hover {
+    transform: none !important;
+  }
+}
